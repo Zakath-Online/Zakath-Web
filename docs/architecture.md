@@ -30,7 +30,13 @@ The app uses Next.js 16 with `cacheComponents` and partial prefetching. Content 
 
 ## Security headers
 
-`next.config.ts` sets a strict set of response headers (content type options, frame denial, referrer policy and permissions policy) and disables `X-Powered-By`.
+`src/config/security-headers.ts` builds the response headers that `next.config.ts` applies to every route, and `X-Powered-By` is disabled.
+
+- **Content-Security-Policy:** same-origin only. No third-party scripts, styles, fonts or connections. `object-src 'none'` and `frame-ancestors 'none'`. Inline scripts and styles are allowed because the framework emits them; `'unsafe-eval'` and WebSocket connections are added only in development for hot reload.
+- **Strict-Transport-Security:** two years, including subdomains, production builds only.
+- **Others:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, and a `Permissions-Policy` that turns off camera, microphone, geolocation, interest-cohort and Topics API tracking.
+
+Any feature that loads from another origin (for example, a live price provider called from the browser) must update the policy and its tests in the same change.
 
 ## Future: hosted API
 
