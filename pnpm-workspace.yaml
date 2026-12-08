@@ -1,7 +1,7 @@
 # Build scripts are blocked by default. Only packages listed here may run them.
 # The engine is a git dependency pinned to a commit; it compiles itself in its prepare script.
 allowBuilds:
-  '@zakath-online/engine@https://codeload.github.com/Zakath-Online/Zakath-Engine/tar.gz/70319deb7ee2969c27badc7013d86d8d8d41ba3d': true
+  '@zakath-online/engine@https://codeload.github.com/Zakath-Online/Zakath-Engine/tar.gz/8118ec8ae858037a40ac64a4fdbd964b56353aaf': true
   sharp: false
   unrs-resolver: false
 
