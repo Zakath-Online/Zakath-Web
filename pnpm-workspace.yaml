@@ -1,0 +1,11 @@
+# Build scripts are blocked by default. Only packages listed here may run them.
+# The engine is a git dependency pinned to a commit; it compiles itself in its prepare script.
+allowBuilds:
+  '@zakath-online/engine@https://codeload.github.com/Zakath-Online/zakath-engine/tar.gz/2b5e83ad6154a8873ae6e768658153eb7640cd2a': true
+  sharp: false
+  unrs-resolver: false
+
+minimumReleaseAgeExclude:
+  - '@next/eslint-plugin-next@16.5.1'
+  - eslint-config-next@16.5.1
+  - next@16.5.1
