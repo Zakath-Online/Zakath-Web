@@ -6,6 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     name: siteConfig.name,
     short_name: 'Zakath',
     description: siteConfig.description,
+    lang: siteConfig.locale,
+    dir: 'ltr',
     start_url: '/',
     display: 'standalone',
     background_color: '#fbf8f1',
