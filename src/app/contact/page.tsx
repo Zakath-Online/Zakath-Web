@@ -1,0 +1,69 @@
+import type { Metadata } from 'next';
+import { PageHeader } from '@/components/common/PageHeader';
+import { Card } from '@/components/ui/Card';
+import { siteConfig } from '@/config/site';
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'How to reach the Zakath Online community.',
+};
+
+const CHANNELS = [
+  {
+    title: 'Questions and ideas',
+    body: 'Start or join a conversation in GitHub Discussions.',
+    href: siteConfig.links.discussions,
+    cta: 'Open discussions',
+  },
+  {
+    title: 'Report a problem',
+    body: 'Found a bug or something unclear? Open an issue in the relevant repository.',
+    href: siteConfig.links.github,
+    cta: 'Browse repositories',
+  },
+  {
+    title: 'Security concerns',
+    body: 'Please report vulnerabilities privately. Do not use public issues.',
+    href: siteConfig.links.security,
+    cta: 'Report privately',
+  },
+  {
+    title: 'Scholars and researchers',
+    body: 'Propose or review methodology documents in the open.',
+    href: siteConfig.links.methodologies,
+    cta: 'Go to methodologies',
+  },
+];
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Contact"
+        title="Get in touch"
+        lead="Zakath Online is run in the open on GitHub. These are the best ways to reach the community."
+      />
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <ul className="grid gap-5 sm:grid-cols-2">
+          {CHANNELS.map((c) => (
+            <li key={c.title}>
+              <Card className="h-full">
+                <h2 className="text-xl">{c.title}</h2>
+                <p className="mt-2 text-muted">{c.body}</p>
+                <p className="mt-4">
+                  <a href={c.href} className="font-semibold text-emerald-800 underline">
+                    {c.cta}
+                  </a>
+                </p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-sm text-muted">
+          A dedicated contact email will be listed here once one is set up. Please don&apos;t share
+          personal financial details in public discussions or issues.
+        </p>
+      </div>
+    </>
+  );
+}
