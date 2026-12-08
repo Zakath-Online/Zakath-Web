@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@zakath-online/engine':
-        specifier: github:Zakath-Online/zakath-engine#2b5e83ad6154a8873ae6e768658153eb7640cd2a
-        version: https://codeload.github.com/Zakath-Online/zakath-engine/tar.gz/2b5e83ad6154a8873ae6e768658153eb7640cd2a
+        specifier: github:Zakath-Online/Zakath-Engine#70319deb7ee2969c27badc7013d86d8d8d41ba3d
+        version: https://codeload.github.com/Zakath-Online/Zakath-Engine/tar.gz/70319deb7ee2969c27badc7013d86d8d8d41ba3d
       next:
         specifier: 16.5.0
         version: 16.5.0(@babel/core@7.29.17)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1149,8 +1149,8 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
-  '@zakath-online/engine@https://codeload.github.com/Zakath-Online/zakath-engine/tar.gz/2b5e83ad6154a8873ae6e768658153eb7640cd2a':
-    resolution: {gitHosted: true, integrity: sha512-WEwWaVWoJcyqZrPEbfwT2kjXwRFRLx23X6l2DHBiXBLjnxStrcnnyon/MrI3QVU8R471Ii1iYlzluUetFypBcw==, tarball: https://codeload.github.com/Zakath-Online/zakath-engine/tar.gz/2b5e83ad6154a8873ae6e768658153eb7640cd2a}
+  '@zakath-online/engine@https://codeload.github.com/Zakath-Online/Zakath-Engine/tar.gz/70319deb7ee2969c27badc7013d86d8d8d41ba3d':
+    resolution: {gitHosted: true, integrity: sha512-DJEeRxsf92sRQ+vkL1gSUO8sbp8GR7dIX3KjiaWskC69FYI+/PnMqr8UjrIn2RcPIgYitGl6oWoVmhGq5Iu9Hw==, tarball: https://codeload.github.com/Zakath-Online/Zakath-Engine/tar.gz/70319deb7ee2969c27badc7013d86d8d8d41ba3d}
     version: 0.1.0
     engines: {node: '>=22.12.0'}
 
@@ -3459,7 +3459,7 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@zakath-online/engine@https://codeload.github.com/Zakath-Online/zakath-engine/tar.gz/2b5e83ad6154a8873ae6e768658153eb7640cd2a':
+  '@zakath-online/engine@https://codeload.github.com/Zakath-Online/Zakath-Engine/tar.gz/70319deb7ee2969c27badc7013d86d8d8d41ba3d':
     dependencies:
       decimal.js: 10.6.0
 

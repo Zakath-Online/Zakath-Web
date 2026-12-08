@@ -17,7 +17,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
   },
   "dependencies": {
-    "@zakath-online/engine": "github:Zakath-Online/zakath-engine#2b5e83ad6154a8873ae6e768658153eb7640cd2a",
+    "@zakath-online/engine": "github:Zakath-Online/Zakath-Engine#70319deb7ee2969c27badc7013d86d8d8d41ba3d",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
