@@ -15,7 +15,7 @@ Zakath-Web aims to meet **WCAG 2.2 level AA**. Zakat is for everyone, so the cal
 | Targets       | Interactive controls are at least 44 px tall, or 36 px for compact secondary buttons with spacing                                              |
 | Colour        | Text colour pairs documented in `src/styles/globals.css` meet at least 4.5:1 contrast                                                          |
 | Motion        | Smooth scrolling is turned off when the user prefers reduced motion                                                                            |
-| Language      | `lang` is set on the document                                                                                                                  |
+| Language      | The document declares `lang="en-GB"`, so screen readers use British English pronunciation                                                      |
 
 ## Testing
 

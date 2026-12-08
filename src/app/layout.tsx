@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   openGraph: {
     type: 'website',
+    locale: siteConfig.locale.replace('-', '_'),
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
@@ -39,7 +40,7 @@ export const viewport: Viewport = { themeColor: '#0e3b2e' };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${inter.variable} ${sourceSerif.variable}`}>
+    <html lang={siteConfig.locale} className={`${inter.variable} ${sourceSerif.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

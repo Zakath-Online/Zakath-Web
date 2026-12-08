@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- The document language is now `en-GB`, matching the British English content, and the manifest and Open Graph metadata declare it too.
 - Removing a calculator entry no longer drops keyboard focus to the top of the page. Focus returns to the list's Add button, new rows receive focus, and both changes are announced to screen readers.
 
 ## [0.1.0] - 2026-12-09
