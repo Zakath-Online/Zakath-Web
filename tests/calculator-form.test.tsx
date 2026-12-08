@@ -37,3 +37,29 @@ describe('CalculatorForm', () => {
     );
   });
 });
+
+describe('CalculatorForm focus management', () => {
+  it('moves focus to the new row when an entry is added', () => {
+    render(<CalculatorForm />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add Cash and savings entry' }));
+    expect(document.activeElement).toBe(
+      screen.getByLabelText('Cash and savings 1: description (optional)'),
+    );
+  });
+
+  it('returns focus to the Add button when an entry is removed', () => {
+    render(<CalculatorForm />);
+    const add = screen.getByRole('button', { name: 'Add Cash and savings entry' });
+    fireEvent.click(add);
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Cash and savings entry 1' }));
+    expect(document.activeElement).toBe(add);
+  });
+
+  it('announces added and removed entries to screen readers', () => {
+    render(<CalculatorForm />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add Cash and savings entry' }));
+    expect(screen.getByText('Cash and savings entry 1 added.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Cash and savings entry 1' }));
+    expect(screen.getByText('Cash and savings entry 1 removed.')).toBeTruthy();
+  });
+});

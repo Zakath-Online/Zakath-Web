@@ -105,7 +105,7 @@ flowchart LR
   E --> R[ResultPanel<br/>breakdown and status]
 ```
 
-The `CalculationService` interface keeps the UI independent of where calculations run. Today it runs in the browser. A future hosted service at `api.zakath.online` could be swapped in without UI changes. Read more in [docs/architecture.md](docs/architecture.md).
+The `CalculationService` interface keeps the UI independent of where calculations run. Today it runs in the browser. A future hosted service at `api.zakath.online` could be swapped in without UI changes. Read more in [docs/architecture.md](docs/architecture.md) and the [accessibility statement](docs/accessibility.md).
 
 ## Configuration
 
