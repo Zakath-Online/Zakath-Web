@@ -8,9 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - Accessibility statement in `docs/accessibility.md`.
-
 - Brand favicon, SVG icon, Apple touch icon and web app manifest.
 - Open Graph and Twitter card images from the brand kit.
+
+### Security
+
+- Content-Security-Policy, HSTS (production only) and Cross-Origin-Opener-Policy headers on every route.
 
 ### Fixed
 
