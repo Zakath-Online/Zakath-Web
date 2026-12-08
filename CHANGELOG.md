@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Brand favicon, SVG icon, Apple touch icon and web app manifest.
+- Open Graph and Twitter card images from the brand kit.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
