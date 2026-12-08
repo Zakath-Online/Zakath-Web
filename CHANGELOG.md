@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
 ### Added
 
-- Initial repository scaffolding, tooling, CI and documentation.
+- Next.js 16 App Router site with Cache Components, strict TypeScript, Tailwind CSS 4 and security headers.
+- In-browser Zakat calculator backed by Zakath-Engine through the `CalculationService` boundary.
+- Home, calculator, methodology, learn, FAQ, about, contact and draft legal pages.
+- Vitest unit and component tests.
+- CI, CodeQL, OpenSSF Scorecard, dependency review and Dependabot.
+
+[Unreleased]: https://github.com/Zakath-Online/Zakath-Web/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Zakath-Online/Zakath-Web/releases/tag/v0.1.0

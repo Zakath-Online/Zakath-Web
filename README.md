@@ -8,6 +8,8 @@
 
 <p>
   <a href="https://github.com/Zakath-Online/Zakath-Web/actions/workflows/ci.yml"><img src="https://github.com/Zakath-Online/Zakath-Web/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/Zakath-Online/Zakath-Web/actions/workflows/codeql.yml"><img src="https://github.com/Zakath-Online/Zakath-Web/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/Zakath-Online/Zakath-Web"><img src="https://api.scorecard.dev/projects/github.com/Zakath-Online/Zakath-Web/badge" alt="OpenSSF Scorecard"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-0f5132" alt="Licence: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/Next.js-16-0b3d2e?logo=nextdotjs&logoColor=white" alt="Next.js 16">
   <img src="https://img.shields.io/badge/TypeScript-strict-0b3d2e?logo=typescript&logoColor=white" alt="TypeScript strict">
@@ -19,6 +21,7 @@
   <a href="https://docs.zakath.online">Documentation</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="https://github.com/Zakath-Online/Zakath-Web/issues">Issues</a> ·
+  <a href="https://github.com/Zakath-Online/.github/discussions">Discussions</a> ·
   <a href="SECURITY.md">Security</a>
 </p>
 
