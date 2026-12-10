@@ -8,6 +8,11 @@ export const siteConfig = {
   /** Canonical public URL, used for canonical and Open Graph URLs. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://zakath.online',
   docsUrl: 'https://docs.zakath.online',
+  /**
+   * The signed-in app (Zakath-App). Links to it appear only when this is set, so the site
+   * never points at an app that is not live yet.
+   */
+  appUrl: process.env.NEXT_PUBLIC_APP_URL || undefined,
   /** BCP 47 language of the content: British English. */
   locale: 'en-GB',
   links: {
