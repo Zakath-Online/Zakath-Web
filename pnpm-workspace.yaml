@@ -2,8 +2,10 @@
 # The engine is a git dependency pinned to a commit; it compiles itself in its prepare script.
 allowBuilds:
   '@zakath-online/engine@https://codeload.github.com/Zakath-Online/Zakath-Engine/tar.gz/253782ded9518ce6f864c42292354b4b264b3f85': true
+  esbuild: true
   sharp: false
   unrs-resolver: false
+  workerd: true
 
 minimumReleaseAgeExclude:
   - '@next/eslint-plugin-next@16.5.1'
