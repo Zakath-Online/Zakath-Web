@@ -12,6 +12,8 @@ import { useCalculator } from '@/hooks/use-calculator';
 import { engineCalculationService } from '@/services/calculation-service';
 import { EntryList } from './EntryList';
 import { ResultPanel } from './ResultPanel';
+import { siteConfig } from '@/config/site';
+import { SaveToAccount } from '@/features/account/SaveToAccount';
 
 const HAWL_OPTIONS: { value: Exclude<HawlAnswer, ''>; label: string }[] = [
   { value: 'yes', label: 'Yes' },
@@ -246,6 +248,9 @@ export function CalculatorForm() {
           </p>
         )}
         {status === 'done' && response && <ResultPanel response={response} panelRef={resultRef} />}
+        {status === 'done' && response && siteConfig.appUrl && (
+          <SaveToAccount appUrl={siteConfig.appUrl} draft={draft} />
+        )}
       </div>
     </div>
   );
