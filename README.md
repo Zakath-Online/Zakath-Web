@@ -75,6 +75,8 @@ Open <http://localhost:3000>.
 | `pnpm format` / `format:check` | Format, or check formatting, with Prettier          |
 | `pnpm test`                    | Run unit and component tests with Vitest            |
 | `pnpm check`                   | Run everything above, as CI does                    |
+| `pnpm cf:build`                | Build the Cloudflare Worker bundle (Linux or WSL)   |
+| `pnpm preview`                 | Build and run the Worker locally with Wrangler      |
 
 ## Project structure
 
@@ -116,15 +118,26 @@ The `CalculationService` interface keeps the UI independent of where calculation
 
 No secrets are needed to run the site. Never put secrets in `NEXT_PUBLIC_*` variables.
 
+## Deployment
+
+The site runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) through the [OpenNext adapter](https://opennext.js.org/cloudflare). Cloudflare Workers Builds is connected to this repository:
+
+- Every merge to `main` builds with `pnpm cf:build` and deploys with `npx opennextjs-cloudflare deploy`.
+- Other branches get preview builds.
+- [`wrangler.jsonc`](wrangler.jsonc) attaches `zakath.online` and `www.zakath.online` as custom domains.
+- At the Cloudflare edge, HTTP redirects to HTTPS, and `www` redirects permanently (301) to the apex domain.
+
+Every page is prerendered, so the Worker uses the read-only static-assets cache and needs no R2 or KV storage. The OpenNext build step does not run on Windows; use WSL or let Cloudflare build it.
+
 ## Domains
 
-| Address                                                        | Purpose                                              |
-| -------------------------------------------------------------- | ---------------------------------------------------- |
-| [zakath.online](https://zakath.online)                         | This website and calculator (planned)                |
-| [docs.zakath.online](https://docs.zakath.online)               | Contributor and technical documentation (planned)    |
-| [methodology.zakath.online](https://methodology.zakath.online) | Published methodologies and review records (planned) |
+| Address                                                        | Purpose                                                |
+| -------------------------------------------------------------- | ------------------------------------------------------ |
+| [zakath.online](https://zakath.online)                         | This website and calculator                            |
+| [docs.zakath.online](https://docs.zakath.online)               | Contributor and technical documentation (GitHub Pages) |
+| [methodology.zakath.online](https://methodology.zakath.online) | Published methodologies and review records (planned)   |
 
-Hosting has not been set up yet. These addresses are reserved for the project.
+Mail to `hello@`, `security@` and `conduct@zakath.online` is forwarded by Cloudflare Email Routing.
 
 ## The Zakath Online ecosystem
 
