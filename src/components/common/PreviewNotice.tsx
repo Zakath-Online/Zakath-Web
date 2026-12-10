@@ -8,7 +8,7 @@ export function PreviewNotice({ compact = false }: { compact?: boolean }) {
       className="rounded-lg border border-gold-500/50 bg-cream px-4 py-3 text-sm text-ink"
     >
       <p>
-        <strong className="font-semibold text-gold-700">Development preview.</strong> No calculation
+        <strong className="font-semibold text-gold-900">Development preview.</strong> No calculation
         methodology has completed scholarly review yet, so this tool does not produce a Zakat amount
         and nothing here is a religious ruling.
         {!compact && (
