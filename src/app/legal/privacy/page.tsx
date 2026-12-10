@@ -30,7 +30,42 @@ export default function PrivacyPage() {
           </p>
 
           <h2>Accounts</h2>
-          <p>The preview has no accounts, sign-in or saved calculations.</p>
+          <p>
+            This website has no accounts, sign-in or saved calculations. A separate app at
+            app.zakath.online, when it launches, lets people who choose to create an account keep
+            their records from year to year. If you use it:
+          </p>
+          <ul>
+            <li>
+              We store your name, email address, country, currency, Zakat year date, the things you
+              record, your review answers, saved results and payments. You can sign in with Google,
+              in which case Google tells us your name and email address.
+            </li>
+            <li>
+              Financial values are encrypted with a key unique to you before they are stored. We
+              hold the key that unlocks it, so we could technically read them, but we do not look at
+              them and never use them for anything except showing them to you.
+            </li>
+            <li>
+              Calculations still run in your browser. We send you emails only to confirm your
+              address, reset your password and, if you leave them on, remind you of your Zakat year
+              date. They never contain amounts.
+            </li>
+            <li>
+              You can download all your data or delete your account at any time. Deleting it removes
+              your records immediately and destroys your encryption key, so backups kept for up to
+              30 days cannot be read.
+            </li>
+            <li>
+              The app runs on Cloudflare, and emails are delivered by an email provider. No
+              advertising, no selling of data and no analytics on your financial values.
+            </li>
+          </ul>
+          <p>
+            Moving figures from this calculator to the app is your choice. They travel in the part
+            of the link after <code>#</code>, which browsers never send to a server, and are saved
+            only when you confirm.
+          </p>
 
           <h2>Cookies, analytics and tracking</h2>
           <p>
