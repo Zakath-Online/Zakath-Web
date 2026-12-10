@@ -24,7 +24,11 @@ export function WaitlistForm() {
   }
 
   return (
-    <form action={action} noValidate className="space-y-5 rounded-card border border-sand bg-white p-6">
+    <form
+      action={action}
+      noValidate
+      className="space-y-5 rounded-card border border-sand bg-white p-6"
+    >
       <TextField
         id="waitlist-name"
         name="name"

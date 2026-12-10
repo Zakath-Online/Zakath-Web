@@ -57,8 +57,8 @@ export default function PrivacyPage() {
             </li>
             <li>
               The app runs on Cloudflare. Sign-in and stored records are handled by Google Firebase,
-              with data kept in Singapore. Emails are delivered by an email provider. No advertising,
-              no selling of data and no analytics on your financial values.
+              with data kept in Singapore. Emails are delivered by an email provider. No
+              advertising, no selling of data and no analytics on your financial values.
             </li>
           </ul>
           <p>
@@ -70,8 +70,8 @@ export default function PrivacyPage() {
           <h2 id="waitlist">Waitlist</h2>
           <p>
             If you join the waitlist, we store your name, email address, phone number if you give
-            one, and the time you joined. We use them only to tell you when the app opens. They
-            are kept in Google Firebase, in Singapore, and are not shared with anyone else.
+            one, and the time you joined. We use them only to tell you when the app opens. They are
+            kept in Google Firebase, in Singapore, and are not shared with anyone else.
           </p>
           <p>
             We delete your entry once we have contacted you about the launch, or sooner if you ask
