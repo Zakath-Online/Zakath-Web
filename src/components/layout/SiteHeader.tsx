@@ -1,6 +1,7 @@
 import { DesktopNav } from '@/components/navigation/DesktopNav';
 import { MobileNav } from '@/components/navigation/MobileNav';
 import { ButtonLink } from '@/components/ui/Button';
+import { siteConfig } from '@/config/site';
 import { Logo } from './Logo';
 
 export function SiteHeader() {
@@ -10,6 +11,15 @@ export function SiteHeader() {
         <Logo />
         <div className="flex items-center gap-2">
           <DesktopNav />
+          {siteConfig.appUrl && (
+            <ButtonLink
+              href={`${siteConfig.appUrl}/sign-in`}
+              variant="ghost"
+              className="hidden sm:inline-flex"
+            >
+              Sign in
+            </ButtonLink>
+          )}
           <ButtonLink href="/calculator" className="hidden sm:inline-flex">
             Start calculating
           </ButtonLink>
