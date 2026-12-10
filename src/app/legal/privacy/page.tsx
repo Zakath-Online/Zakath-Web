@@ -78,6 +78,14 @@ export default function PrivacyPage() {
             us to. To be removed, use the contact page.
           </p>
 
+          <h2 id="contact">Messages to us</h2>
+          <p>
+            If you send a message from the contact page, we store your name, email address, topic
+            and message so the team can read and answer it, and keep the conversation for as long as
+            we need it to help you. Messages are kept in Google Firebase, in Singapore. Ask us on
+            the contact page if you want a message deleted.
+          </p>
+
           <h2>Cookies, analytics and tracking</h2>
           <p>
             The preview sets no cookies and uses no analytics or advertising trackers. If this ever
