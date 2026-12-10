@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/Card';
 import { siteConfig } from '@/config/site';
 import { ASSET_CATEGORY_INFO } from '@/features/calculator/categories';
 import { LEARN_TOPICS } from '@/features/content/learn';
+import { WaitlistForm } from '@/features/waitlist/WaitlistForm';
 
 export const metadata: Metadata = {
   title: { absolute: `${siteConfig.name}: ${siteConfig.tagline}` },
@@ -92,6 +93,11 @@ export default function HomePage() {
             <ButtonLink href="/methodology" variant="inverted">
               How we calculate
             </ButtonLink>
+            {siteConfig.waitlist.projectId && (
+              <ButtonLink href="#waitlist" variant="inverted">
+                Join the {siteConfig.appName} waitlist
+              </ButtonLink>
+            )}
           </div>
           <p className="mt-6 text-sm text-emerald-200">
             The calculator is a development preview and does not yet produce a Zakat amount.
@@ -118,6 +124,25 @@ export default function HomePage() {
           ))}
         </ol>
       </Section>
+
+      {siteConfig.waitlist.projectId && (
+        <Section
+          id="waitlist"
+          tone="cream"
+          title={`${siteConfig.appName}: your Zakat, year after year`}
+          intro="A free app that remembers what you own and owe. At each hawl it brings last year's figures back and asks only what changed, then keeps a record of every year and payment."
+        >
+          <div className="grid items-start gap-10 lg:grid-cols-2">
+            <ul className="space-y-4 text-lg">
+              <li>Sign in with Google or email.</li>
+              <li>Figures stored encrypted, with export and deletion at any time.</li>
+              <li>Reminders before your hawl date.</li>
+              <li>Calculations still run in your browser, by the same open engine.</li>
+            </ul>
+            <WaitlistForm />
+          </div>
+        </Section>
+      )}
 
       <Section
         id="assets"
