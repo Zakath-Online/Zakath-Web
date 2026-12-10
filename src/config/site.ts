@@ -13,6 +13,16 @@ export const siteConfig = {
    * never points at an app that is not live yet.
    */
   appUrl: process.env.NEXT_PUBLIC_APP_URL || undefined,
+  /**
+   * Firebase project for the launch waitlist (ADR 0012). Both values are public web config.
+   * The waitlist form appears only when the project ID is set.
+   */
+  waitlist: {
+    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || undefined,
+    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || undefined,
+  },
+  /** Name of the signed-in app. */
+  appName: 'Hawl',
   /** BCP 47 language of the content: British English. */
   locale: 'en-GB',
   links: {
