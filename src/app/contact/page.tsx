@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Card } from '@/components/ui/Card';
 import { siteConfig } from '@/config/site';
+import { ContactForm } from '@/features/contact/ContactForm';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -44,6 +45,21 @@ export default function ContactPage() {
         lead="Zakath Online is run in the open on GitHub. These are the best ways to reach the community."
       />
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        {siteConfig.waitlist.projectId && (
+          <section aria-labelledby="message-heading" className="mb-12 max-w-2xl">
+            <h2 id="message-heading" className="text-2xl">
+              Send us a message
+            </h2>
+            <p className="mt-2 text-muted">
+              Questions, problems, complaints or requests about your data reach the Zakath Online
+              team directly. We reply by email. See the{' '}
+              <a href="/legal/privacy#contact">privacy policy</a> for how we handle your message.
+            </p>
+            <div className="mt-6">
+              <ContactForm />
+            </div>
+          </section>
+        )}
         <ul className="grid gap-5 sm:grid-cols-2">
           {CHANNELS.map((c) => (
             <li key={c.title}>
@@ -60,8 +76,7 @@ export default function ContactPage() {
           ))}
         </ul>
         <p className="mt-10 text-sm text-muted">
-          A dedicated contact email will be listed here once one is set up. Please don&apos;t share
-          personal financial details in public discussions or issues.
+          Please don&apos;t share personal financial details in public discussions or issues.
         </p>
       </div>
     </>
