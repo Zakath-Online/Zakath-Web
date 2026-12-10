@@ -34,7 +34,7 @@ export function ResultPanel({
         )}
 
         {computed && !result.authoritative && (
-          <p role="note" className="mt-3 rounded-md bg-cream px-3 py-2 text-sm text-gold-700">
+          <p role="note" className="mt-3 rounded-md bg-cream px-3 py-2 text-sm text-gold-900">
             This result uses a methodology that has not completed scholarly review. It is for
             testing only and is not a religious ruling.
           </p>

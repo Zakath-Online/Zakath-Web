@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false }, // development preview: not yet for indexing
 };
 
-export const viewport: Viewport = { themeColor: '#0e3b2e' };
+export const viewport: Viewport = { themeColor: '#003524' };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
