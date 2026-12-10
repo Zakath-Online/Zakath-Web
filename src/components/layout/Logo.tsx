@@ -1,18 +1,18 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { StarOrnament } from '@/components/common/StarOrnament';
 
+/** Brand lockup exported from the Figma "Logo Main / Lockup" component (170×56). */
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
-    <Link
-      href="/"
-      className={`inline-flex items-center gap-2 font-serif text-xl font-semibold no-underline ${
-        inverted ? 'text-ivory' : 'text-emerald-900'
-      }`}
-    >
-      <StarOrnament className="h-6 w-6" />
-      <span>
-        Zakath <span className={inverted ? 'text-gold-400' : 'text-gold-700'}>Online</span>
-      </span>
+    <Link href="/" className="inline-flex items-center no-underline">
+      <Image
+        src={inverted ? '/brand/lockup-dark.svg' : '/brand/lockup-light.svg'}
+        alt="Zakath Online"
+        width={170}
+        height={56}
+        priority={!inverted}
+        className="h-10 w-auto"
+      />
     </Link>
   );
 }
