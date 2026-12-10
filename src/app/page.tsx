@@ -128,12 +128,12 @@ export default function HomePage() {
       {siteConfig.waitlist.projectId && (
         <Section
           id="waitlist"
-          tone="cream"
+          tone="emerald"
           title={`${siteConfig.appName}: your Zakat, year after year`}
           intro="A free app that remembers what you own and owe. At each hawl it brings last year's figures back and asks only what changed, then keeps a record of every year and payment."
         >
           <div className="grid items-start gap-10 lg:grid-cols-2">
-            <ul className="space-y-4 text-lg">
+            <ul className="list-disc space-y-3 pl-5 text-lg text-emerald-100 marker:text-gold-400">
               <li>Sign in with Google or email.</li>
               <li>Figures stored encrypted, with export and deletion at any time.</li>
               <li>Reminders before your hawl date.</li>
