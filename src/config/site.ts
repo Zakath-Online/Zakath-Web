@@ -15,11 +15,19 @@ export const siteConfig = {
   appUrl: process.env.NEXT_PUBLIC_APP_URL || undefined,
   /**
    * Firebase project for the launch waitlist (ADR 0012). Both values are public web config.
-   * The waitlist form appears only when the project ID is set.
+   * The waitlist and contact forms appear only when the project ID is set. Production builds
+   * default to the production project; both values are public (the Firestore rules guard writes).
+   * Local development leaves them unset unless .env says otherwise, so it never writes to production.
    */
   waitlist: {
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || undefined,
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || undefined,
+    projectId:
+      process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+      (process.env.NODE_ENV === 'production' ? 'zakath-online-production' : undefined),
+    apiKey:
+      process.env.NEXT_PUBLIC_FIREBASE_API_KEY ||
+      (process.env.NODE_ENV === 'production'
+        ? 'AIzaSyARZcvDmTEvfVC0uXfQ7zku7qNXXb8P-Wk'
+        : undefined),
   },
   /** Name of the signed-in app. */
   appName: 'Hawl',
