@@ -1,8 +1,9 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { TextField, inputClass } from '@/components/forms/TextField';
 import { Button } from '@/components/ui/Button';
+import { trackLead } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
 import { sendContact, type ContactState } from './actions';
 import { CONTACT_TOPICS } from './contact';
@@ -20,6 +21,9 @@ function FieldError({ id, error }: { id: string; error: string | undefined }) {
 
 export function ContactForm() {
   const [state, action, pending] = useActionState(sendContact, initial);
+  useEffect(() => {
+    if (state.status === 'sent') trackLead('Contact');
+  }, [state.status]);
   const errors = state.status === 'invalid' ? state.errors : {};
 
   if (state.status === 'sent') {

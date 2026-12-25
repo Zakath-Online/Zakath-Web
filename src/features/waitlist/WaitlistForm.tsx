@@ -1,15 +1,19 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import Link from 'next/link';
 import { TextField } from '@/components/forms/TextField';
 import { Button } from '@/components/ui/Button';
+import { trackLead } from '@/lib/analytics';
 import { joinWaitlist, type WaitlistState } from './actions';
 
 const initial: WaitlistState = { status: 'idle' };
 
 export function WaitlistForm() {
   const [state, action, pending] = useActionState(joinWaitlist, initial);
+  useEffect(() => {
+    if (state.status === 'joined') trackLead('Waitlist');
+  }, [state.status]);
   const errors = state.status === 'invalid' ? state.errors : {};
 
   if (state.status === 'joined') {

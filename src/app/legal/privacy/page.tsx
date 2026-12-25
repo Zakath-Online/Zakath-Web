@@ -89,11 +89,11 @@ export default function PrivacyPage() {
 
           <h2 id="analytics">Cookies, analytics and tracking</h2>
           <p>
-            With your consent, we use Google Analytics to see which pages are visited, how visitors
-            find us, and their approximate location, device and browser. It sets cookies to tell
-            visits apart. It never receives what you enter in the calculator or our forms. Until you
-            accept, nothing is loaded from Google and no cookies are set. There are no advertising
-            trackers.
+            With your consent, we use Google Analytics to see which pages are visited, when a
+            contact or waitlist form is sent, how visitors find us, and their approximate location,
+            device and browser. It sets cookies to tell visits apart. It never receives what you
+            enter in the calculator or our forms. Until you accept, nothing is loaded from Google
+            and no cookies are set. There are no advertising trackers.
           </p>
           <p>
             Your choice is saved in your browser. You can change it here at any time. Declining also
