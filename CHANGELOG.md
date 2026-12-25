@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - Opt-in Google Analytics: nothing loads until the visitor accepts, and the choice can be changed on the privacy page.
+- With that consent, a sent contact or waitlist form is counted. Its contents are not.
 - Accessibility statement in `docs/accessibility.md`.
 - Brand favicon, SVG icon, Apple touch icon and web app manifest.
 - Open Graph and Twitter card images from the brand kit.

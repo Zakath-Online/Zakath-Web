@@ -64,4 +64,15 @@ describe('analytics consent', () => {
     analytics.trackPageView('/');
     expect(googleScripts()).toBe(0);
   });
+
+  it('counts a sent form by its name only', () => {
+    const gtag = vi.fn();
+    vi.stubGlobal('gtag', gtag);
+    analytics.trackLead('Contact');
+    expect(gtag).toHaveBeenCalledExactlyOnceWith('event', 'generate_lead', {
+      form_name: 'Contact',
+    });
+    vi.unstubAllGlobals();
+    expect(() => analytics.trackLead('Contact')).not.toThrow();
+  });
 });

@@ -1,7 +1,8 @@
 /**
  * Google Analytics 4, used only after the visitor accepts it. The measurement ID is public.
  * It only runs on the live addresses, so development, previews and tests send nothing.
- * Only the page address is sent, without its query or fragment, and never calculator entries.
+ * Only the page address, without its query or fragment, and the name of a sent form leave the site,
+ * never calculator entries or what is typed into a form.
  */
 const GA_ID = 'G-DDWRXMV228';
 const LIVE_HOSTS = ['zakath.online', 'www.zakath.online'];
@@ -89,4 +90,9 @@ function stopAnalytics(): void {
     document.cookie = `${name}=; Max-Age=0; path=/`;
     document.cookie = `${name}=; Max-Age=0; path=/; domain=.${root}`;
   }
+}
+
+/** Counts a form that was really sent. Only the form's name leaves the site, never its contents. */
+export function trackLead(formName: 'Contact' | 'Waitlist'): void {
+  (window as unknown as AnalyticsWindow).gtag?.('event', 'generate_lead', { form_name: formName });
 }
