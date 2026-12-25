@@ -42,7 +42,7 @@ All arithmetic is delegated to [Zakath-Engine](https://github.com/Zakath-Online/
 
 |                            |                                                                                                                                                                                      |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 🔒 **Private by design**   | Calculations run in the browser. There are no accounts, no analytics and no server-side storage of inputs.                                                                           |
+| 🔒 **Private by design**   | Calculations run in the browser. There are no accounts and no server-side storage of inputs, and analytics is opt-in.                                                                |
 | 🧾 **Explainable results** | Every result comes with a line-by-line breakdown: assets, liabilities, nisab and hawl status, and the methodology used.                                                              |
 | 📚 **Methodology first**   | Ruling parameters come from versioned, documented methodologies in [Zakath-Methodologies](https://github.com/Zakath-Online/Zakath-Methodologies), never from hard-coded assumptions. |
 | ♿ **Accessible**          | Semantic HTML, keyboard-first navigation, explicit labels and WCAG-minded colour contrast.                                                                                           |

@@ -3,7 +3,7 @@
 ## Principles
 
 1. **Single source of calculation truth.** The web app maps form input to an engine request and renders the engine's response. It performs no Zakat arithmetic.
-2. **Private by design.** Inputs stay in the browser. There are no accounts, analytics or server persistence.
+2. **Private by design.** Inputs stay in the browser. There are no accounts or server persistence. Google Analytics (`src/lib/analytics.ts`) loads only after the visitor accepts it, counts pages only, and never receives inputs.
 3. **Methodology-driven.** The active methodology and its review status come from the engine and methodology registry. The UI shows that status honestly.
 
 ## Layers

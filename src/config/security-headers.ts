@@ -1,7 +1,11 @@
+const TAG_MANAGER = 'https://www.googletagmanager.com';
+const GOOGLE_ANALYTICS = 'https://*.google-analytics.com';
+
 /**
  * HTTP security headers for every response.
  *
- * The Content-Security-Policy allows only same-origin resources. Inline scripts and styles
+ * The Content-Security-Policy allows only same-origin resources and Google Analytics, which
+ * loads only after the visitor accepts it. Inline scripts and styles
  * stay allowed because statically rendered Next.js pages inline their bootstrap data; nonces
  * would force dynamic rendering of every page. Development additionally allows `eval` and
  * WebSocket connections for hot reloading.
@@ -9,11 +13,17 @@
 export function contentSecurityPolicy(isDev: boolean): string {
   const directives: Record<string, string[]> = {
     'default-src': ["'self'"],
-    'script-src': ["'self'", "'unsafe-inline'", ...(isDev ? ["'unsafe-eval'"] : [])],
+    'script-src': ["'self'", "'unsafe-inline'", TAG_MANAGER, ...(isDev ? ["'unsafe-eval'"] : [])],
     'style-src': ["'self'", "'unsafe-inline'"],
-    'img-src': ["'self'", 'data:', 'blob:'],
+    'img-src': ["'self'", 'data:', 'blob:', GOOGLE_ANALYTICS, TAG_MANAGER],
     'font-src': ["'self'"],
-    'connect-src': ["'self'", ...(isDev ? ['ws:'] : [])],
+    'connect-src': [
+      "'self'",
+      GOOGLE_ANALYTICS,
+      'https://*.analytics.google.com',
+      TAG_MANAGER,
+      ...(isDev ? ['ws:'] : []),
+    ],
     'object-src': ["'none'"],
     'base-uri': ["'self'"],
     'form-action': ["'self'"],

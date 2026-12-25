@@ -5,9 +5,10 @@ const header = (isDev: boolean, key: string) =>
   securityHeaders(isDev).find((h) => h.key === key)?.value;
 
 describe('security headers', () => {
-  it('restricts production resources to the same origin', () => {
+  it('restricts production resources to the same origin and Google Analytics', () => {
     const csp = contentSecurityPolicy(false);
     expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("script-src 'self' 'unsafe-inline' https://www.googletagmanager.com;");
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain('upgrade-insecure-requests');
