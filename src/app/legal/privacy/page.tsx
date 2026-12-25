@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AnalyticsChoice } from '@/components/common/AnalyticsConsent';
 import { DraftLegalNotice } from '@/components/common/DraftLegalNotice';
 import { PageHeader } from '@/components/common/PageHeader';
 import { siteConfig } from '@/config/site';
@@ -86,12 +87,19 @@ export default function PrivacyPage() {
             the contact page if you want a message deleted.
           </p>
 
-          <h2>Cookies, analytics and tracking</h2>
+          <h2 id="analytics">Cookies, analytics and tracking</h2>
           <p>
-            The preview sets no cookies and uses no analytics or advertising trackers. If this ever
-            changes, this policy will be updated first, and any non-essential tracking will require
-            your consent.
+            With your consent, we use Google Analytics to see which pages are visited, how visitors
+            find us, and their approximate location, device and browser. It sets cookies to tell
+            visits apart. It never receives what you enter in the calculator or our forms. Until you
+            accept, nothing is loaded from Google and no cookies are set. There are no advertising
+            trackers.
           </p>
+          <p>
+            Your choice is saved in your browser. You can change it here at any time. Declining also
+            deletes the analytics cookies.
+          </p>
+          <AnalyticsChoice />
 
           <h2>Hosting and server logs</h2>
           <p>
@@ -103,7 +111,7 @@ export default function PrivacyPage() {
           <h2>Fonts and third-party requests</h2>
           <p>
             Fonts are served from our own site. Your browser does not contact third-party font
-            services.
+            services. Google Analytics is contacted only if you accept it.
           </p>
 
           <h2>Questions</h2>
