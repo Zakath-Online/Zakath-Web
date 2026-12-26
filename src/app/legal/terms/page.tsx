@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { DraftLegalNotice } from '@/components/common/DraftLegalNotice';
 import { PageHeader } from '@/components/common/PageHeader';
 import { siteConfig } from '@/config/site';
+import { openToSearch } from '@/config/search';
 
 export const metadata: Metadata = {
+  ...openToSearch('/legal/terms'),
   title: 'Terms of use',
   description: 'Terms for using the Zakath Online website and calculator preview.',
 };

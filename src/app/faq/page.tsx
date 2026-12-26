@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FAQ } from '@/features/content/faq';
+import { openToSearch } from '@/config/search';
 
 export const metadata: Metadata = {
+  ...openToSearch('/faq'),
   title: 'Frequently asked questions',
   description:
     'Answers to common questions about Zakath Online, its calculator and how it is reviewed.',

@@ -3,8 +3,10 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { Card } from '@/components/ui/Card';
 import { siteConfig } from '@/config/site';
 import { ContactForm } from '@/features/contact/ContactForm';
+import { openToSearch } from '@/config/search';
 
 export const metadata: Metadata = {
+  ...openToSearch('/contact'),
   title: 'Contact',
   description: 'How to reach the Zakath Online community.',
 };

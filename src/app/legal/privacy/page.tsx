@@ -4,8 +4,10 @@ import { AnalyticsChoice } from '@/components/common/AnalyticsConsent';
 import { DraftLegalNotice } from '@/components/common/DraftLegalNotice';
 import { PageHeader } from '@/components/common/PageHeader';
 import { siteConfig } from '@/config/site';
+import { openToSearch } from '@/config/search';
 
 export const metadata: Metadata = {
+  ...openToSearch('/legal/privacy'),
   title: 'Privacy policy',
   description: 'How Zakath Online handles your information.',
 };
