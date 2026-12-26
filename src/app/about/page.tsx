@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/common/PageHeader';
 import { siteConfig } from '@/config/site';
+import { openToSearch } from '@/config/search';
 
 export const metadata: Metadata = {
+  ...openToSearch('/about'),
   title: 'About',
   description: 'Why Zakath Online exists, the principles it follows and how to take part.',
 };

@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Search engines may list the home, about, FAQ, contact and legal pages, with canonical addresses, a sitemap and `robots.txt`. The calculator, methodology and learning pages stay out until scholarly review is complete.
 - Opt-in Google Analytics: nothing loads until the visitor accepts, and the choice can be changed on the privacy page.
 - With that consent, a sent contact or waitlist form is counted. Its contents are not.
 - Accessibility statement in `docs/accessibility.md`.

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
   },
-  robots: { index: false, follow: false }, // development preview: not yet for indexing
+  robots: { index: false, follow: false }, // pages open one by one: see config/search.ts
 };
 
 export const viewport: Viewport = { themeColor: '#003524' };

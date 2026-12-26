@@ -9,8 +9,10 @@ import { siteConfig } from '@/config/site';
 import { ASSET_CATEGORY_INFO } from '@/features/calculator/categories';
 import { LEARN_TOPICS } from '@/features/content/learn';
 import { WaitlistForm } from '@/features/waitlist/WaitlistForm';
+import { openToSearch } from '@/config/search';
 
 export const metadata: Metadata = {
+  ...openToSearch('/'),
   title: { absolute: `${siteConfig.name}: ${siteConfig.tagline}` },
   description: siteConfig.description,
 };
