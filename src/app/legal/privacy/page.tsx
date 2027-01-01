@@ -9,7 +9,8 @@ import { openToSearch } from '@/config/search';
 export const metadata: Metadata = {
   ...openToSearch('/legal/privacy'),
   title: 'Privacy policy',
-  description: 'How Zakath Online handles your information.',
+  description:
+    'How Zakath Online handles your information: calculator entries, the waitlist, messages, cookies and analytics.',
 };
 
 export default function PrivacyPage() {

@@ -8,7 +8,8 @@ import { openToSearch } from '@/config/search';
 export const metadata: Metadata = {
   ...openToSearch('/contact'),
   title: 'Contact',
-  description: 'How to reach the Zakath Online community.',
+  description:
+    'How to reach the Zakath Online community with a question, a correction or an offer to help.',
 };
 
 const CHANNELS = [
