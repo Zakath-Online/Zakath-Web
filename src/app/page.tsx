@@ -17,6 +17,28 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 };
 
+const SITE_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+      sameAs: [siteConfig.links.github],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      inLanguage: siteConfig.locale,
+      publisher: { '@id': `${siteConfig.url}/#organization` },
+    },
+  ],
+};
+
 const STEPS = [
   {
     title: 'Enter what you own and owe',
@@ -74,6 +96,10 @@ function GeometricBackdrop() {
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_DATA) }}
+      />
       <section className="relative overflow-hidden bg-emerald-900 text-ivory">
         <GeometricBackdrop />
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">

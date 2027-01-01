@@ -7,7 +7,8 @@ import { openToSearch } from '@/config/search';
 export const metadata: Metadata = {
   ...openToSearch('/legal/terms'),
   title: 'Terms of use',
-  description: 'Terms for using the Zakath Online website and calculator preview.',
+  description:
+    'The terms for using the Zakath Online website and the preview of its Zakath calculator.',
 };
 
 export default function TermsPage() {
