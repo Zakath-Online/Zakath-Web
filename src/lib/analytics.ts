@@ -96,3 +96,21 @@ function stopAnalytics(): void {
 export function trackLead(formName: 'Contact' | 'Waitlist'): void {
   (window as unknown as AnalyticsWindow).gtag?.('event', 'generate_lead', { form_name: formName });
 }
+
+/** Ahrefs Web Analytics. The key is public. */
+const VISIT_COUNTER = 'https://analytics.ahrefs.com/analytics.js';
+const VISIT_COUNTER_KEY = 'BziNvUgt9T1inHq+x2n62w';
+
+/**
+ * Counts visits for everyone, whatever they choose in the banner: it sets no cookies and stores
+ * nothing in the browser. It follows later page changes by itself. Safe to call more than once.
+ */
+export function startVisitCounter(): void {
+  if (!LIVE_HOSTS.includes(window.location.hostname)) return;
+  if (document.querySelector(`script[src="${VISIT_COUNTER}"]`)) return;
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = VISIT_COUNTER;
+  script.dataset.key = VISIT_COUNTER_KEY;
+  document.head.appendChild(script);
+}

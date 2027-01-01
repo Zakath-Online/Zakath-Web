@@ -99,8 +99,15 @@ export default function PrivacyPage() {
             and no cookies are set. There are no advertising trackers.
           </p>
           <p>
-            Your choice is saved in your browser. You can change it here at any time. Declining also
-            deletes the analytics cookies.
+            We count every visit with Ahrefs Web Analytics, which sets no cookies and saves nothing
+            in your browser. It shows us which pages are opened, which site a visitor came from, and
+            their country, type of device and browser. Like any request your browser makes, it
+            shares your IP address, which Ahrefs uses to work out the country. It never receives
+            what you enter in the calculator or our forms.
+          </p>
+          <p>
+            Your choice is saved in your browser. You can change it here at any time. Choosing
+            Essential only also deletes the analytics cookies.
           </p>
           <AnalyticsChoice />
 

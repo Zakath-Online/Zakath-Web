@@ -24,7 +24,7 @@ describe('analytics consent', () => {
     const { rerender } = render(<AnalyticsConsent />);
     expect(track).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Accept all' }));
     expect(track).toHaveBeenCalledExactlyOnceWith('/');
     expect(screen.queryByRole('button')).toBeNull();
 
@@ -36,7 +36,7 @@ describe('analytics consent', () => {
   it('remembers a refusal and never asks again', () => {
     const track = vi.spyOn(analytics, 'trackPageView');
     render(<AnalyticsConsent />);
-    fireEvent.click(screen.getByRole('button', { name: 'Decline' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Essential only' }));
     cleanup();
     render(<AnalyticsConsent />);
     expect(screen.queryByRole('button')).toBeNull();
@@ -47,10 +47,12 @@ describe('analytics consent', () => {
     analytics.saveConsent('granted');
     document.cookie = '_ga=1; path=/';
     render(<AnalyticsChoice />);
-    fireEvent.click(screen.getByRole('button', { name: 'Decline' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Essential only' }));
     expect(analytics.readConsent()).toBe('denied');
     expect(document.cookie).not.toContain('_ga');
-    expect(screen.getByRole('status').textContent).toBe('Analytics is off for you.');
+    expect(screen.getByRole('status').textContent).toBe(
+      'You chose essential only, so analytics cookies are off.',
+    );
   });
 
   it('treats blocked storage as a refusal', () => {
@@ -63,6 +65,11 @@ describe('analytics consent', () => {
   it('never loads Google away from the live site', () => {
     analytics.trackPageView('/');
     expect(googleScripts()).toBe(0);
+  });
+
+  it('never counts visits away from the live site', () => {
+    analytics.startVisitCounter();
+    expect(document.querySelector('script[src*="ahrefs"]')).toBeNull();
   });
 
   it('counts a sent form by its name only', () => {

@@ -8,6 +8,7 @@ import {
   type Consent,
   readConsent,
   saveConsent,
+  startVisitCounter,
   subscribeToConsent,
   trackPageView,
 } from '@/lib/analytics';
@@ -20,11 +21,9 @@ function Choices() {
   return (
     <div className="flex flex-wrap gap-3">
       <Button variant="secondary" onClick={() => saveConsent('denied')}>
-        Decline
+        Essential only
       </Button>
-      <Button variant="secondary" onClick={() => saveConsent('granted')}>
-        Accept
-      </Button>
+      <Button onClick={() => saveConsent('granted')}>Accept all</Button>
     </div>
   );
 }
@@ -33,6 +32,8 @@ function Choices() {
 export function AnalyticsConsent() {
   const consent = useConsent();
   const pathname = usePathname();
+
+  useEffect(startVisitCounter, []);
 
   useEffect(() => {
     if (consent === 'granted') trackPageView(pathname);
@@ -46,8 +47,8 @@ export function AnalyticsConsent() {
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <p className="max-w-2xl text-sm">
-          May we use Google Analytics cookies to count visits? Calculator entries are never
-          included. See our{' '}
+          We count visits without cookies. May we also use Google Analytics cookies to see how
+          people find and use the site? Calculator entries are never included. See our{' '}
           <Link className="underline" href="/legal/privacy#analytics">
             privacy policy
           </Link>
@@ -60,9 +61,9 @@ export function AnalyticsConsent() {
 }
 
 const STATUS: Record<Consent, string> = {
-  unset: 'You have not chosen yet, so analytics is off.',
-  granted: 'You accepted analytics.',
-  denied: 'Analytics is off for you.',
+  unset: 'You have not chosen yet, so analytics cookies are off.',
+  granted: 'You accepted analytics cookies.',
+  denied: 'You chose essential only, so analytics cookies are off.',
 };
 
 /** Lets visitors change their choice from the privacy policy. */
